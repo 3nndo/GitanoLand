@@ -18,7 +18,8 @@
   ],
   "client": [
     "CinematicDelightHandsMixin",
-    "Weather2LeafColorMixin"
+    "Weather2LeafColorMixin",
+    "TarkovHintSelfMixin"
   ],
   "injectors": {
     "defaultRequire": 0
