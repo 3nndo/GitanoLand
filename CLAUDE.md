@@ -259,3 +259,5 @@ otes{21,25}-1.0.17.md. Jar 1.0.17 instalado en 4 instancias, server y test107. S
 - Dueno de maquina = quien la coloca (BlockEvent.EntityPlaceEvent en SafeKeyEvents, estilo SecurityCraft); solo el dueno u OP la rompe (BreakEvent). Maquinas ya colocadas sin dueno: la reclama el primero que las toca con Mano o Llave. Sin probar en juego.
 
 - **Release 1.0.18 (hotfix) publicada (23-11):** v1.0.18-java21 (Latest) y v1.0.18-java25. Casino abierto (dueno = quien coloca), AndonisMobs sin balanceo. Siguiente version sin publicar: 1.0.19.
+
+- **Crash 26-11 (cliente):** `IllegalArgumentException: Player and target cannot be the same entity` en TarkovCraft Core 2.11.2 (EntityInteractHint.tick; ultima version disponible), probablemente por Shoulder Surfing/camara que apunta al propio jugador. Parche: `hintDisplayMode: NONE` en config/tarkovCraftCore-client.yaml de las 4 instancias. No es codigo de GitanoLand. Pendiente decidir si va en el pack (1.0.19).
