@@ -204,7 +204,8 @@ $env:GRADLE_USER_HOME="D:\gradle-home"   # la caché de Gradle en D: (C: casi ll
 
 - 18-11: waystones sin precio: waystones-common.toml enableCosts=false (apaga todo coste de XP; cooldowns y durabilidad de piedras de teletransporte siguen) en servidor, test107 y las 4 instancias. Sin publicar (los zips 1.0.14 tienen enableCosts=true); en Exaroton basta subir config/waystones-common.toml. Pendiente decidir: quitar w2w2 (xaeros_waystones_compatibility) para que no creen waypoints.
 
-- Quitado el mod Waystones2Waypoints2 (xaeros_waystones_compatibility 2.1.0) de GitanoLand, Alto, Medio, Bajo, server y test107 (copias en D:\GitanoLand-releaseemoved\w2w2_*.jar). Pendiente: publicar en 1.0.15 o borrarlo a mano en Exaroton.
+- Quitado el mod Waystones2Waypoints2 (xaeros_waystones_compatibility 2.1.0) de GitanoLand, Alto, Medio, Bajo, server y test107 (copias en D:\GitanoLand-release
+emoved\w2w2_*.jar). Pendiente: publicar en 1.0.15 o borrarlo a mano en Exaroton.
 
 - Sr. Washee Washee: client/WasheeWashee.java (textura gui/washee.png). Aparece en una esquina cada 30 min de juego tira un dado, 1 entre 250 y se va al escribir "washee washee" en el chat. Compilado en el jar 1.0.14 local, sin instalar (juego abierto). Anticheat: PixelsAntiCheat solo expulsa por mods sospechosos, no por volar; el kick por volar es el vanilla allow-flight=false.
 
@@ -262,3 +263,9 @@ otes{21,25}-1.0.17.md. Jar 1.0.17 instalado en 4 instancias, server y test107. S
 
 - **Crash 26-11 (cliente):** `IllegalArgumentException: Player and target cannot be the same entity` en TarkovCraft Core 2.11.2 (EntityInteractHint.tick; ultima version disponible), probablemente por Shoulder Surfing/camara que apunta al propio jugador. Parche: `hintDisplayMode: NONE` en config/tarkovCraftCore-client.yaml de las 4 instancias. No es codigo de GitanoLand. Pendiente decidir si va en el pack (1.0.19).
 - Parche real del crash (1.0.19, sin publicar): `mixin/TarkovHintSelfMixin` (cliente, @Pseudo) cancela `EntityInteractHint.tick` si `crosshairPickEntity == player`. `hintDisplayMode: NONE` NO evita el crash (el 17:36 volvio a caer con el mismo error). Jar 1.0.19 compilado en build/libs, sin instalar (javaw abierto).
+
+## Release 1.0.19 y cierre del proyecto (30-11)
+- Endo pidio sacar la 1.0.19, archivar el repo en GitHub y borrar del PC todo lo de GitanoLand salvo su instancia principal (`Instances\GitanoLand`).
+- 1.0.19: mixin `TarkovHintSelfMixin` (crash de TarkovCraft Core) + Saturn eliminado de cliente y servidor (colgaba el juego). Empaquetado con `D:\GitanoLand-release\pack119.py`; releases `v1.0.19-java21` (Latest) y `v1.0.19-java25` (pre-release).
+- Instancia principal de Endo: Java 21 (`java-runtime-delta`), 6144 MB, intro (reimagined-intro) desactivado.
+- Tras publicar, el repo se archiva (solo lectura).
